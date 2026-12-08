@@ -7,7 +7,7 @@
 处理。
 
 - 纯标准库实现（Python 3.11），无第三方依赖。
-- 34 个单元/回归测试；一个可复跑的演示与证明脚本。
+- 54 个单元/回归测试；可复跑的演示、证明脚本与三条基线检查。
 
 ## 一分钟上手
 
@@ -129,24 +129,88 @@ python3 -m unittest discover -s tests -v
 | 原信不动 | 修订版乙信逐字段相同（测试断言） |
 | 轮椅路线不能仍带他爬楼 | `step_free` 剔楼梯；断言 `has_stairs=False`、无 `[楼梯]` |
 
+## 外校备课素材包：授权跟着归属走，不跟着长相走
+
+两封信里那张**外观逐字节相同**的活动插图，外校能拿到的只有**内嵌那一张**：
+
+| 同貌图 | 封刊后身份 | 可否进素材包 |
+|---|---|---|
+| `letter_a::promo_a`（信内内嵌字节） | 真实本地文件，SHA-256 可核 | 可由馆方授予教学使用权后打包 |
+| `letter_b::promo_b`（`/sub/reader_b/...`） | 只有标注式**替代图**，馆方不持有真字节 | **永远不可授权、不可打包**，构建时按原因排除 |
+
+新增三个模块（纯标准库，包格式为纯 JSON + 图片文件，备课程序无需本仓库即可读取）：
+
+- `licensing.py` —— **封刊侧**。`source_ledger()` 对每个封存素材核对本地文件与
+  封存哈希，给出可核来源；`Grant` 记录可派生用途（课件嵌入/课堂展示）、授权年级、
+  可装课件版本与有效期；`LicenseCatalog` 是追加式台账，兼任**后续撤销依据**。
+  `build_school_pack()` 只接受真实、哈希相符的本地素材，替代图一律拒绝。
+- `school_pack.py` —— **备课侧**。`import_pack()` 只凭本校持有的三样东西做判断，
+  且三个条件**各自独立**、各自给出拒绝码：
+  1. 本校合同（合同里是否签了该 `grant_id`）——`contract_not_signed`
+  2. 目标年级（是否落在授权年级窗内）——`grade_outside_grant`
+  3. 可装课件版本（本机格式是否在授权格式内）——`courseware_format_unsupported`
+
+  导入成功的素材复制到本地并在 `import_report.json` 保存完整出处（授权 id、
+  封存键、归属、原始地址、哈希、有效期、来源包路径）。清单自带
+  `manifest_sha256`，篡改即拒绝导入。
+- `school_fixtures.py` —— 确定性的学校/授权夹具：正常新学校“伊和中学”（初中
+  7–9 年级）、仅高中 10–12 年级授权的“北林附中”，以及一张晚半天才补全的许可。
+
+### 题目各场景的落点
+
+| 要求 | 实现 / 验证 |
+|---|---|
+| 同貌图分别来自内嵌与替代来源，实际开刊检查 | `verify_local_source()`；测试 `test_same_look_pictures_have_different_licensable_status` |
+| 封刊侧新增可核来源、可派生用途、撤销依据 | `source_ledger` / `Grant(uses, grades, formats, valid_until)` / `LicenseCatalog.revoke()`，台账随包导出 `grants_catalog.json` |
+| 可被外校备课程序实际导入的素材包 | `build_school_pack()` 产出 `manifest.json + assets/`；CLI `pack`/`admit` 实跑通过 |
+| 正常新学校从真实包导入一张图 | `test_normal_new_school_imports_one_picture`（含出处落盘断言） |
+| 固定学校只改素材许可，导入结果改变 | `test_revoking_grant_chases_the_fixed_school`（同校同包，仅撤销 G-1001） |
+| 固定可用图、换不同年级授权的学校，同版包不能绕权 | `test_other_school_cannot_reuse_pack_for_unauthorised_grade`、`test_beilin_senior_grade_uses_its_own_grant_not_yihes` |
+| 三条件各自独立 | 合同/年级/版本三个独立拒绝码测试 |
+| 已签课、仅一台课前能联网 | 见下节，选择“静态认证小课包”一路 |
+
+### 已签课的离线安排：选择静态认证小课包
+
+两条允许的路线中本实现选择**导出窄范围的已准课件**（`certified=True`）：
+
+- 上课当天按已签授权构建只含当堂课所需素材的认证静态包，清单标注
+  `certified_static` 与构建日；无网教室当天凭包内授权快照即可领用，
+  `test_certified_static_pack_usable_on_class_day_only` 断言**当天可导入、
+  次日整包判为过期副本**（`certified_pack_expired`），不会把旧拷贝当新授权用。
+- **晚半天才补全的许可**：上午的认证包构建时台账尚无 G-1003，包内物理上不含
+  该图；下午许可补全后须在联网教室按当前台账**重新领件**生成新包。上午的旧副本
+  即使后来接触到新台账也不会“自动长出”那张图（`test_morning_copy_does_not_gain_the_late_picture`）。
+- 联网教室的另一路（按当前目录即时领用）由 `import_pack(..., catalog=当前台账)`
+  体现：撤销/过期在导入即时生效，演示脚本第 4、7 节即此路径。
+
+一键演示：`python3 tools/school_pack_demo.py [输出目录]`；独立基线检查：
+`PYTHONPATH=. python3 baseline_checks/school_pack.py`。
+
 ## 目录结构
 
 ```
 reading_room/
-  assets.py   地址归属分类（public / subscriber / inline）
-  wire.py     wire 邮箱模型：信件、活动、通道、地图说明；校验
-  supply.py   本地供图站 + 追加式请求日志（只能看见请求）
-  edition.py  封存（到刊时取公共图一次、绝不取订户图）+ 本地版读写 + 替代图
-  routing.py  基于已交付通道的 Dijkstra；单向、楼梯、无障碍模式
-  reader.py   离线翻阅/选择/打印（文本与 HTML）
-  browse.py   生成整套离线 HTML 读本（相对链接、本地图片）
-  fixtures.py 确定性素材生成（含“同貌异主”图与缺失图）
-  cli.py      import / browse / print / bases 入口
+  assets.py        地址归属分类（public / subscriber / inline）
+  wire.py          wire 邮箱模型：信件、活动、通道、地图说明；校验
+  supply.py        本地供图站 + 追加式请求日志（只能看见请求）
+  edition.py       封存（到刊时取公共图一次、绝不取订户图）+ 本地版读写 + 替代图
+  routing.py       基于已交付通道的 Dijkstra；单向、楼梯、无障碍模式
+  reader.py        离线翻阅/选择/打印（文本与 HTML）
+  browse.py        生成整套离线 HTML 读本（相对链接、本地图片）
+  fixtures.py      确定性素材生成（含“同貌异主”图与缺失图）
+  licensing.py     封刊侧：可核来源台账、授权 Grant、撤销台账、素材包构建
+  school_pack.py   备课侧：合同/年级/版本三独立条件导入 + 出处留存
+  school_fixtures.py 学校与授权的确定性夹具（含晚批许可）
+  cli.py           import / browse / print / bases / ledger / pack / admit 入口
 tools/
-  demo.py     一键实况演示（写出可检查的产物）
-  proof.py    纯文本证明报告
+  demo.py              一键实况演示（写出可检查的产物）
+  proof.py             纯文本证明报告
+  school_pack_demo.py  外校素材包全链路演示（撤销、绕权、晚批、过期副本）
 tests/
-  test_reading_room.py  34 个测试
+  test_reading_room.py  34 个原有测试
+  test_school_pack.py   20 个素材包/授权测试
+baseline_checks/
+  sealed_picture.py / directed_walk.py / school_pack.py  无框架断言脚本
 fixtures/      生成的 wire 邮箱 JSON（含修订地图变体）
 supply_station/assets/  本地供图站文件
 ```
@@ -159,3 +223,7 @@ supply_station/assets/  本地供图站文件
   不解析位图像素，只依据图中随附的文字描述编排路线。
 - 同一期一旦封存，即为该期的稳定快照；如需新版地图，按“只换随信地图”重新封存
   一份修订版（演示中的 `issue_revised_map.json`），原信不受影响。
+- 素材包授权同样以封存快照为边界：馆方只能对**实际持有且哈希可核**的本地真实
+  图片签发授权；替代图（订户专属、封存时缺失）没有真实字节，任何授权都无法成立。
+  静态认证课包只在认证当天有效，次日须在联网教室按当前台账重新领件；晚批许可不会
+  回溯进已发出的旧包。

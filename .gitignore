@@ -4,6 +4,8 @@ __pycache__/
 work/
 demo_out/
 *.log
+# Linked worktrees live inside the main checkout
+.worktrees/
 # Fixtures and station assets are generated; keep the dirs but ignore bulk output
 fixtures/*.json
 supply_station/assets/
