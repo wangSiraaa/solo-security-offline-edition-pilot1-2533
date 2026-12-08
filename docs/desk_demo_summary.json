@@ -1,0 +1,180 @@
+{
+  "checks": 39,
+  "passed": 39,
+  "failures": [],
+  "fidelity": {
+    "dir": "/workspace/work/desk_demo/fidelity",
+    "ticket_wheelchair": "T-0001",
+    "ticket_normal": "T-0002",
+    "basis_base": "RB-issue1420-desk-desk-base-852dce271951",
+    "basis_revised": "RB-issue1420-desk-desk-revised-f33c2cdfad64",
+    "final_activation": "ACT-0005",
+    "final_pairs": [
+      [
+        "gate",
+        "lobby"
+      ],
+      [
+        "lobby",
+        "east_a"
+      ],
+      [
+        "east_a",
+        "east_b"
+      ],
+      [
+        "east_b",
+        "venue"
+      ]
+    ],
+    "decisions_map": [
+      {
+        "ticket_id": "T-0001",
+        "action": "reactivated",
+        "old_activation_id": "ACT-0001",
+        "activation_id": "ACT-0003",
+        "method": "whole",
+        "basis_id": "RB-issue1420-desk-desk-revised-f33c2cdfad64",
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "east_a"
+          ],
+          [
+            "east_a",
+            "east_b"
+          ],
+          [
+            "east_b",
+            "venue"
+          ]
+        ],
+        "fulfillable_as_committed": false,
+        "repair": "new_activation"
+      },
+      {
+        "ticket_id": "T-0002",
+        "action": "kept",
+        "activation_id": "ACT-0002",
+        "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+        "current_basis_id": "RB-issue1420-desk-desk-revised-f33c2cdfad64",
+        "fulfillable_as_committed": true,
+        "reasons": []
+      }
+    ],
+    "decisions_closure": [
+      {
+        "ticket_id": "T-0001",
+        "action": "reactivated",
+        "old_activation_id": "ACT-0004",
+        "activation_id": "ACT-0005",
+        "method": "whole",
+        "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "east_a"
+          ],
+          [
+            "east_a",
+            "east_b"
+          ],
+          [
+            "east_b",
+            "venue"
+          ]
+        ],
+        "fulfillable_as_committed": false,
+        "repair": "new_activation"
+      },
+      {
+        "ticket_id": "T-0002",
+        "action": "kept",
+        "activation_id": "ACT-0002",
+        "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+        "current_basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+        "fulfillable_as_committed": true,
+        "reasons": []
+      }
+    ],
+    "events": 20
+  },
+  "late": {
+    "dir": "/workspace/work/desk_demo/late",
+    "segmented_ticket": "T-0001",
+    "normal_ticket": "T-0002",
+    "wait_ticket": "T-0005",
+    "blocked_ticket": "T-0006",
+    "wait_minutes": 18.0,
+    "event_kinds": {
+      "shift_started": 1,
+      "basis_ingested": 1,
+      "ticket_intake": 5,
+      "activation_created": 6,
+      "visitor_departed_with_paper": 1,
+      "closure_notice_ingested": 1,
+      "notice_rejected": 1,
+      "paper_activation_denied": 1,
+      "activation_revoked": 1,
+      "ticket_reassessed": 1,
+      "activation_completed": 4,
+      "segment_checked_in": 4,
+      "resource_updated": 1,
+      "shift_handover": 1,
+      "segment_activated": 3,
+      "wait_ticket_opened": 1,
+      "ticket_blocked_at_intake": 1,
+      "resources_released": 4
+    }
+  },
+  "walkthrough": {
+    "dir": "/workspace/work/desk_demo/walkthrough",
+    "ticket": "T-0001",
+    "activation": "ACT-0001"
+  },
+  "attached_bridge": {
+    "base": {
+      "basis_id": "RB-issue1420-map_a-base-35f60af6c287",
+      "pairs": [
+        [
+          "gate",
+          "lobby"
+        ],
+        [
+          "lobby",
+          "west_corridor"
+        ],
+        [
+          "west_corridor",
+          "venue"
+        ]
+      ]
+    },
+    "rev": {
+      "basis_id": "RB-issue1420-map_a-revised-4501e91ba569",
+      "pairs": [
+        [
+          "gate",
+          "lobby"
+        ],
+        [
+          "lobby",
+          "east_corridor"
+        ],
+        [
+          "east_corridor",
+          "venue"
+        ]
+      ]
+    }
+  },
+  "output_dir": "/workspace/work/desk_demo"
+}

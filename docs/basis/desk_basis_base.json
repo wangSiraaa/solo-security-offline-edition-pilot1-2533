@@ -1,0 +1,585 @@
+{
+  "format": "route-basis/1",
+  "site_id": "issue1420-desk",
+  "issued_by": "reading_room.basis",
+  "map_identity": {
+    "issue": "issue1420-desk",
+    "edition_id": "issue1420-desk@20261208T011410Z",
+    "sealed_at": "2026-12-08T01:14:10.813419+00:00",
+    "map_variant": "desk-base",
+    "letter_map_ref": {
+      "letter_id": "letter_a",
+      "asset_key": "letter_a::map_desk_a",
+      "asset_id": "map_desk_a",
+      "sha256": "f23b7b894cc9dfa88010ed1ee2c754d0bb3655ec4779e99d389038c1412a273b",
+      "original_url": "/public/issue1420-desk/map_desk_a.png",
+      "alt": "随信地图（西廊绕行）",
+      "provenance": "public"
+    }
+  },
+  "node_labels": {
+    "gate": "到达门（模拟入口）",
+    "lobby": "前厅（服务台）",
+    "east_a": "东廊北段",
+    "east_b": "东廊南段",
+    "west_a": "西廊北段",
+    "west_b": "西廊南段",
+    "venue": "会场（报告厅）"
+  },
+  "route_priorities": {
+    "letter_map": 0,
+    "letter_text": 1,
+    "common_map": 2
+  },
+  "checkpoints": [
+    "gate",
+    "lobby",
+    "east_a",
+    "east_b",
+    "west_a",
+    "west_b",
+    "venue"
+  ],
+  "audiences": [
+    "general",
+    "step_free"
+  ],
+  "documents": [
+    {
+      "doc_id": "__issue__:common_map",
+      "source": "common_map",
+      "source_label": "公共图说明",
+      "scope": "__issue__",
+      "label": "common_map",
+      "notes": [
+        "公共图：前厅有经楼梯直达会场的近路（仅公共图标出）。"
+      ],
+      "edges": [
+        {
+          "u": "gate",
+          "v": "lobby",
+          "access": "corridor",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "入口至前厅短廊",
+          "step_free": true
+        },
+        {
+          "u": "lobby",
+          "v": "venue",
+          "access": "stairs",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "前厅经楼梯直达会场（仅公共图标注的近路）",
+          "step_free": false
+        }
+      ]
+    },
+    {
+      "doc_id": "letter_a:letter_map",
+      "source": "letter_map",
+      "source_label": "随信地图说明",
+      "scope": "letter_a",
+      "label": "letter_map",
+      "notes": [
+        "随信地图：轮椅请由入口缓坡经前厅转西廊北段，穿西廊南段，经西廊坡道入会场。",
+        "此无障碍绕行信息仅见于随信地图及本说明。"
+      ],
+      "edges": [
+        {
+          "u": "gate",
+          "v": "lobby",
+          "access": "ramp",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "入口缓坡",
+          "step_free": true
+        },
+        {
+          "u": "lobby",
+          "v": "west_a",
+          "access": "corridor",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "前厅转西廊北段",
+          "step_free": true
+        },
+        {
+          "u": "west_a",
+          "v": "west_b",
+          "access": "corridor",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "西廊北段至南段",
+          "step_free": true
+        },
+        {
+          "u": "west_b",
+          "v": "venue",
+          "access": "ramp",
+          "weight": 1.0,
+          "one_way": false,
+          "note": "西廊南段坡道入会场（无障碍绕行）",
+          "step_free": true
+        }
+      ]
+    },
+    {
+      "doc_id": "letter_a:letter_text",
+      "source": "letter_text",
+      "source_label": "随信文字方向",
+      "scope": "letter_a",
+      "label": "letter_text",
+      "notes": [
+        "随信文字方向：沿东廊南北两段步行至会场，路程较长但全程平层。"
+      ],
+      "edges": [
+        {
+          "u": "gate",
+          "v": "lobby",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "模拟入口至前厅",
+          "step_free": true
+        },
+        {
+          "u": "lobby",
+          "v": "east_a",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "前厅转东廊北段",
+          "step_free": true
+        },
+        {
+          "u": "east_a",
+          "v": "east_b",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "东廊北段至南段",
+          "step_free": true
+        },
+        {
+          "u": "east_b",
+          "v": "venue",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "东廊南段至会场",
+          "step_free": true
+        }
+      ]
+    },
+    {
+      "doc_id": "letter_b:letter_text",
+      "source": "letter_text",
+      "source_label": "随信文字方向",
+      "scope": "letter_b",
+      "label": "letter_text",
+      "notes": [
+        "随信文字方向：沿东廊南北两段步行至会场，路程较长但全程平层。"
+      ],
+      "edges": [
+        {
+          "u": "gate",
+          "v": "lobby",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "模拟入口至前厅",
+          "step_free": true
+        },
+        {
+          "u": "lobby",
+          "v": "east_a",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "前厅转东廊北段",
+          "step_free": true
+        },
+        {
+          "u": "east_a",
+          "v": "east_b",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "东廊北段至南段",
+          "step_free": true
+        },
+        {
+          "u": "east_b",
+          "v": "venue",
+          "access": "corridor",
+          "weight": 2.0,
+          "one_way": false,
+          "note": "东廊南段至会场",
+          "step_free": true
+        }
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "cert_id": "CERT-letter_a-A-101-standard-auto",
+      "letter_id": "letter_a",
+      "subscriber": "读者甲（模拟）",
+      "event_number": "A-101",
+      "event_title": "城市步行与无障碍设计（模拟场）",
+      "event_note": "18:30 入场，19:00 开讲。",
+      "audience": "general",
+      "audience_label": "通用人群（可使用任何有依据通道，含楼梯近路）",
+      "mode": "standard",
+      "arrival_gate": "gate",
+      "venue_node": "venue",
+      "source_docs": [
+        "letter_a:letter_map",
+        "letter_a:letter_text",
+        "__issue__:common_map"
+      ],
+      "priorities": {
+        "letter_map": 0,
+        "letter_text": 1,
+        "common_map": 2
+      },
+      "route": {
+        "start": "gate",
+        "goal": "venue",
+        "mode": "standard",
+        "cost": 2.0,
+        "has_stairs": true,
+        "sources": [
+          "letter_map",
+          "common_map"
+        ],
+        "nodes": [
+          "gate",
+          "lobby",
+          "venue"
+        ],
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "venue"
+          ]
+        ],
+        "edges": [
+          {
+            "u": "gate",
+            "v": "lobby",
+            "access": "ramp",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "入口缓坡",
+            "step_free": true,
+            "source": "letter_map",
+            "source_label": "随信地图说明"
+          },
+          {
+            "u": "lobby",
+            "v": "venue",
+            "access": "stairs",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "前厅经楼梯直达会场（仅公共图标注的近路）",
+            "step_free": false,
+            "source": "common_map",
+            "source_label": "公共图说明"
+          }
+        ],
+        "directions_text": "入场指引（gate → venue，通用路线）\n起点：到达门（模拟入口）\n  1. 到达门（模拟入口） ↔ 前厅（服务台） [坡道] 依据：随信地图说明（入口缓坡）\n  2. 前厅（服务台） ↔ 会场（报告厅） [楼梯] 依据：公共图说明（前厅经楼梯直达会场（仅公共图标注的近路））\n终点：会场（报告厅）\n注意：本路线含楼梯。"
+      }
+    },
+    {
+      "cert_id": "CERT-letter_a-A-101-step_free-auto",
+      "letter_id": "letter_a",
+      "subscriber": "读者甲（模拟）",
+      "event_number": "A-101",
+      "event_title": "城市步行与无障碍设计（模拟场）",
+      "event_note": "18:30 入场，19:00 开讲。",
+      "audience": "step_free",
+      "audience_label": "行动不便/轮椅人群（全程无阶，楼梯边已剔除）",
+      "mode": "step_free",
+      "arrival_gate": "gate",
+      "venue_node": "venue",
+      "source_docs": [
+        "letter_a:letter_map",
+        "letter_a:letter_text",
+        "__issue__:common_map"
+      ],
+      "priorities": {
+        "letter_map": 0,
+        "letter_text": 1,
+        "common_map": 2
+      },
+      "route": {
+        "start": "gate",
+        "goal": "venue",
+        "mode": "step_free",
+        "cost": 4.0,
+        "has_stairs": false,
+        "sources": [
+          "letter_map"
+        ],
+        "nodes": [
+          "gate",
+          "lobby",
+          "west_a",
+          "west_b",
+          "venue"
+        ],
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "west_a"
+          ],
+          [
+            "west_a",
+            "west_b"
+          ],
+          [
+            "west_b",
+            "venue"
+          ]
+        ],
+        "edges": [
+          {
+            "u": "gate",
+            "v": "lobby",
+            "access": "ramp",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "入口缓坡",
+            "step_free": true,
+            "source": "letter_map",
+            "source_label": "随信地图说明"
+          },
+          {
+            "u": "lobby",
+            "v": "west_a",
+            "access": "corridor",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "前厅转西廊北段",
+            "step_free": true,
+            "source": "letter_map",
+            "source_label": "随信地图说明"
+          },
+          {
+            "u": "west_a",
+            "v": "west_b",
+            "access": "corridor",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "西廊北段至南段",
+            "step_free": true,
+            "source": "letter_map",
+            "source_label": "随信地图说明"
+          },
+          {
+            "u": "west_b",
+            "v": "venue",
+            "access": "ramp",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "西廊南段坡道入会场（无障碍绕行）",
+            "step_free": true,
+            "source": "letter_map",
+            "source_label": "随信地图说明"
+          }
+        ],
+        "directions_text": "入场指引（gate → venue，无障碍/轮椅路线）\n起点：到达门（模拟入口）\n  1. 到达门（模拟入口） ↔ 前厅（服务台） [坡道] 依据：随信地图说明（入口缓坡）\n  2. 前厅（服务台） ↔ 西廊北段 [走廊] 依据：随信地图说明（前厅转西廊北段）\n  3. 西廊北段 ↔ 西廊南段 [走廊] 依据：随信地图说明（西廊北段至南段）\n  4. 西廊南段 ↔ 会场（报告厅） [坡道] 依据：随信地图说明（西廊南段坡道入会场（无障碍绕行））\n终点：会场（报告厅）\n本路线全程无楼梯，适合轮椅通行。"
+      }
+    },
+    {
+      "cert_id": "CERT-letter_b-B-202-standard-auto",
+      "letter_id": "letter_b",
+      "subscriber": "读者乙（模拟）",
+      "event_number": "B-202",
+      "event_title": "港口史话（模拟场）",
+      "event_note": "20:00 入场，20:30 开讲。",
+      "audience": "general",
+      "audience_label": "通用人群（可使用任何有依据通道，含楼梯近路）",
+      "mode": "standard",
+      "arrival_gate": "gate",
+      "venue_node": "venue",
+      "source_docs": [
+        "letter_b:letter_text",
+        "__issue__:common_map"
+      ],
+      "priorities": {
+        "letter_map": 0,
+        "letter_text": 1,
+        "common_map": 2
+      },
+      "route": {
+        "start": "gate",
+        "goal": "venue",
+        "mode": "standard",
+        "cost": 2.0,
+        "has_stairs": true,
+        "sources": [
+          "common_map"
+        ],
+        "nodes": [
+          "gate",
+          "lobby",
+          "venue"
+        ],
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "venue"
+          ]
+        ],
+        "edges": [
+          {
+            "u": "gate",
+            "v": "lobby",
+            "access": "corridor",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "入口至前厅短廊",
+            "step_free": true,
+            "source": "common_map",
+            "source_label": "公共图说明"
+          },
+          {
+            "u": "lobby",
+            "v": "venue",
+            "access": "stairs",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "前厅经楼梯直达会场（仅公共图标注的近路）",
+            "step_free": false,
+            "source": "common_map",
+            "source_label": "公共图说明"
+          }
+        ],
+        "directions_text": "入场指引（gate → venue，通用路线）\n起点：到达门（模拟入口）\n  1. 到达门（模拟入口） ↔ 前厅（服务台） [走廊] 依据：公共图说明（入口至前厅短廊）\n  2. 前厅（服务台） ↔ 会场（报告厅） [楼梯] 依据：公共图说明（前厅经楼梯直达会场（仅公共图标注的近路））\n终点：会场（报告厅）\n注意：本路线含楼梯。"
+      }
+    },
+    {
+      "cert_id": "CERT-letter_b-B-202-step_free-auto",
+      "letter_id": "letter_b",
+      "subscriber": "读者乙（模拟）",
+      "event_number": "B-202",
+      "event_title": "港口史话（模拟场）",
+      "event_note": "20:00 入场，20:30 开讲。",
+      "audience": "step_free",
+      "audience_label": "行动不便/轮椅人群（全程无阶，楼梯边已剔除）",
+      "mode": "step_free",
+      "arrival_gate": "gate",
+      "venue_node": "venue",
+      "source_docs": [
+        "letter_b:letter_text",
+        "__issue__:common_map"
+      ],
+      "priorities": {
+        "letter_map": 0,
+        "letter_text": 1,
+        "common_map": 2
+      },
+      "route": {
+        "start": "gate",
+        "goal": "venue",
+        "mode": "step_free",
+        "cost": 7.0,
+        "has_stairs": false,
+        "sources": [
+          "common_map",
+          "letter_text"
+        ],
+        "nodes": [
+          "gate",
+          "lobby",
+          "east_a",
+          "east_b",
+          "venue"
+        ],
+        "pairs": [
+          [
+            "gate",
+            "lobby"
+          ],
+          [
+            "lobby",
+            "east_a"
+          ],
+          [
+            "east_a",
+            "east_b"
+          ],
+          [
+            "east_b",
+            "venue"
+          ]
+        ],
+        "edges": [
+          {
+            "u": "gate",
+            "v": "lobby",
+            "access": "corridor",
+            "weight": 1.0,
+            "one_way": false,
+            "note": "入口至前厅短廊",
+            "step_free": true,
+            "source": "common_map",
+            "source_label": "公共图说明"
+          },
+          {
+            "u": "lobby",
+            "v": "east_a",
+            "access": "corridor",
+            "weight": 2.0,
+            "one_way": false,
+            "note": "前厅转东廊北段",
+            "step_free": true,
+            "source": "letter_text",
+            "source_label": "随信文字方向"
+          },
+          {
+            "u": "east_a",
+            "v": "east_b",
+            "access": "corridor",
+            "weight": 2.0,
+            "one_way": false,
+            "note": "东廊北段至南段",
+            "step_free": true,
+            "source": "letter_text",
+            "source_label": "随信文字方向"
+          },
+          {
+            "u": "east_b",
+            "v": "venue",
+            "access": "corridor",
+            "weight": 2.0,
+            "one_way": false,
+            "note": "东廊南段至会场",
+            "step_free": true,
+            "source": "letter_text",
+            "source_label": "随信文字方向"
+          }
+        ],
+        "directions_text": "入场指引（gate → venue，无障碍/轮椅路线）\n起点：到达门（模拟入口）\n  1. 到达门（模拟入口） ↔ 前厅（服务台） [走廊] 依据：公共图说明（入口至前厅短廊）\n  2. 前厅（服务台） ↔ 东廊北段 [走廊] 依据：随信文字方向（前厅转东廊北段）\n  3. 东廊北段 ↔ 东廊南段 [走廊] 依据：随信文字方向（东廊北段至南段）\n  4. 东廊南段 ↔ 会场（报告厅） [走廊] 依据：随信文字方向（东廊南段至会场）\n终点：会场（报告厅）\n本路线全程无楼梯，适合轮椅通行。"
+      }
+    }
+  ],
+  "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+  "version": "issue1420-desk@desk-base",
+  "checksum": "sha256:626e742dc3208255be143608c3b59b880bcbb08c4104700a086096547a6bb3c5"
+}

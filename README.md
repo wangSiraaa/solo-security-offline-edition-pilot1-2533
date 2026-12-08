@@ -7,7 +7,8 @@
 处理。
 
 - 纯标准库实现（Python 3.11），无第三方依赖。
-- 34 个单元/回归测试；一个可复跑的演示与证明脚本。
+- 54 个单元/回归测试（原读本 34 + 服务台控制台 20）；一个可复跑的演示与证明脚本，
+  以及一套服务台×到场控制台的四幕端到端回放（39 条断言）。
 
 ## 一分钟上手
 
@@ -43,6 +44,14 @@ python3 -m reading_room.browse --edition work/edition --out work/bundle
 python3 tools/demo.py /tmp/demo_out
 python3 -m tools.proof          # 纯文本证明报告
 python3 -m unittest discover -s tests -v
+```
+
+第二轮服务台×控制台回放（开放单→换地图→恢复→半廊封闭→迟到闭口→换班→
+等待/拦截，四幕 39 断言）：
+
+```bash
+python3 tools/desk_demo.py /tmp/desk_demo_out
+# 产物：TRANSCRIPT.txt、summary.json、各场景 roster.md、passes/、state/
 ```
 
 ## 选定的交付方案
@@ -109,6 +118,43 @@ python3 -m unittest discover -s tests -v
 5. `basis=letter_text` 可强制只用随信文字签出，证明“可靠的随信路线必须可用”
    ——甲乙丙三封信在两种模式下都能据此签出。
 
+## 服务台 × 到场控制台：把依据变成现场动作（第二轮）
+
+离线指引出纸后，现场还会变（半条走廊封闭、地图换版、换班、设备占用）。
+第二轮在读本之外新增独立的现场运行层，完整说明见
+[`SERVICE_DESK.md`](SERVICE_DESK.md)，核验记录见
+[`docs/worktree_verification.md`](docs/worktree_verification.md)，
+一次回放转录见 [`docs/desk_demo_transcript.txt`](docs/desk_demo_transcript.txt)。
+
+- **读本端出可核验依据**：`reading_room/basis.py`（CLI `basis-export`）把
+  实际地图支持的方向（内嵌边图）、适用人群（`general`/`step_free` 证书）、
+  版本（地图资产 sha256、`map_variant`、内容寻址 `basis_id`、全文档
+  sha256 校验和）写成 `route-basis/1` JSON；控制台加载时重算校验和并
+  重新 Dijkstra 比对，篡改即拒。
+- **到场控制台独立持三类现场权力**（`service_desk/`）：值班封闭通知
+  （边级、权限受理、跨班有效）、当班助行设备（轮椅/助行器/护送员的
+  可用/占用状态）、现场复核权限（值班长走查认证）。它消费依据后**真正**
+  二选一：创建 `Activation`（整段 / 分段 / 走查整段，带入口令牌与
+  文本+HTML 凭证），或开持久化的 `WaitOrder`（等待设备/护送/路线确认，
+  就绪后转真实激活）。票据、激活、分段、通知、设备、班次全部落
+  `state.json` + 追加 `events.jsonl`；`roster.md` 只是从状态重建的
+  读模型——名单不是打印件，新进程重载同一目录即可换班续办。
+- **同一服务台的规定回放**（`python3 tools/desk_demo.py [out]`，39 断言）：
+  开放正常单（轮椅走西廊、普通单走楼梯近路）→ 只换进场地图（西廊单向，
+  原承诺激活判失效、真实撤销并改激活东廊，普通单不受影响）→ 恢复地图
+  （同内容 basis_id，重新签西廊）→ 只加西廊南半段临时封锁（西廊激活
+  因封闭撤销，最终激活**东廊平层**——题眼答案）。
+- **出发后的闭口通知**：选用“围绕确认开放段分段启用”办法（另实现
+  “在场走查后整段安排”），同一封闭消息同时处理轮椅来客与普通单；
+  18:00 换班后新控制台重载注册表，已发依据/激活/通知/设备占用依旧
+  有效；资源不足的合格来客开等待单并跨班多等 18 分钟后兑现；无活动
+  依据的单记 `blocked` 且不能 serve；伪造通知、按旧纸强激封闭段、
+  无权限走查/换班均被真实拦下并留审计事件。
+- 为核“旧指引确随信内地图改变”，已给原始提交 `5e7525e` 挂只读工作树
+  `.worktrees/original`，在其中运行附带的 `baseline_checks/directed_walk.py`
+  并对照 base/修订路线（西廊→东廊），记录于
+  `docs/worktree_verification.md`。
+
 ## 题目各场景的落点
 
 | 要求 | 实现 / 验证 |
@@ -138,17 +184,25 @@ reading_room/
   supply.py   本地供图站 + 追加式请求日志（只能看见请求）
   edition.py  封存（到刊时取公共图一次、绝不取订户图）+ 本地版读写 + 替代图
   routing.py  基于已交付通道的 Dijkstra；单向、楼梯、无障碍模式
+  basis.py    第二轮：可核验路线依据（方向/人群/版本/校验和，CLI basis-export）
   reader.py   离线翻阅/选择/打印（文本与 HTML）
   browse.py   生成整套离线 HTML 读本（相对链接、本地图片）
-  fixtures.py 确定性素材生成（含“同貌异主”图与缺失图）
-  cli.py      import / browse / print / bases 入口
+  fixtures.py  确定性素材生成（含“同貌异主”图与缺失图）
+  cli.py      import / browse / print / bases / basis-export 入口
+service_desk/ 第二轮：到场控制台（model/store/policy/console/passes/world）
 tools/
   demo.py     一键实况演示（写出可检查的产物）
+  desk_demo.py 服务台四幕端到端回放（39 条断言，写出名单/凭证/事件/转录）
   proof.py    纯文本证明报告
 tests/
-  test_reading_room.py  34 个测试
-fixtures/      生成的 wire 邮箱 JSON（含修订地图变体）
+  test_reading_room.py   34 个读本测试
+  test_service_desk.py    20 个依据/控制台/回放测试
+baseline_checks/  附带的单向走廊例（directed_walk.py）与封存图检查
+docs/         工作树核验记录、服务台回放转录与摘要
+SERVICE_DESK.md 第二轮任务的完整设计与逐场景证据
+fixtures/      生成的 wire 邮箱 JSON（含修订地图变体；desk 模拟场馆由测试/演示生成）
 supply_station/assets/  本地供图站文件
+.worktrees/original/  原始提交 5e7525e 的只读参照工作树（git worktree）
 ```
 
 ## 已知取舍

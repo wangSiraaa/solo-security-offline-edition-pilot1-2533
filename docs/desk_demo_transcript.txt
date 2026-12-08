@@ -1,0 +1,214 @@
+
+==============================================================================
+服务台 × 到场控制台 · 端到端回放（纯标准库，确定性脚本时钟）
+==============================================================================
+  依据已导出并自校验：RB-issue1420-desk-desk-base-852dce271951 (issue1420-desk@desk-base, 4 证书)
+  依据已导出并自校验：RB-issue1420-desk-desk-revised-f33c2cdfad64 (issue1420-desk@desk-revised, 4 证书)
+  旧纸已出纸留存：old_paper/guide_A101_stepfree_base.txt（内容为 base 地图西廊路线快照）
+
+==============================================================================
+场景一 · 同一服务台：开放正常单 → 只改进场地图 → 恢复地图 → 只改现场封锁
+==============================================================================
+  当前依据版本：RB-issue1420-desk-desk-base-852dce271951（base 西廊绕行）
+  开放正常单 T-0001（林岚·轮椅）：激活 ACT-0001 路线 [['gate', 'lobby'], ['lobby', 'west_a'], ['west_a', 'west_b'], ['west_b', 'venue']] 令牌 PASS-000001；WC-01 分配给 T-0001
+  [PASS] 开放时轮椅单按 base 地图真实激活西廊全程无阶路线
+  [PASS] 当班轮椅 WC-01 真实占用到该单
+  普通单 T-0002（赵磊·通用）：激活 ACT-0002 路线 [['gate', 'lobby'], ['lobby', 'venue']]（含楼梯=True，通用人群允许）
+  [PASS] 普通单在开放时选到公共图楼梯近路并真实激活
+
+  【只修改进场地图】读者端发布修订依据 RB-issue1420-desk-desk-revised-f33c2cdfad64（西廊入口边改单向）
+  换图后逐单复核决定：
+    {
+      "ticket_id": "T-0001",
+      "action": "reactivated",
+      "old_activation_id": "ACT-0001",
+      "activation_id": "ACT-0003",
+      "method": "whole",
+      "basis_id": "RB-issue1420-desk-desk-revised-f33c2cdfad64",
+      "pairs": [
+        [
+          "gate",
+          "lobby"
+        ],
+        [
+          "lobby",
+          "east_a"
+        ],
+        [
+          "east_a",
+          "east_b"
+        ],
+        [
+          "east_b",
+          "venue"
+        ]
+      ],
+      "fulfillable_as_committed": false,
+      "repair": "new_activation"
+    }
+    {
+      "ticket_id": "T-0002",
+      "action": "kept",
+      "activation_id": "ACT-0002",
+      "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+      "current_basis_id": "RB-issue1420-desk-desk-revised-f33c2cdfad64",
+      "fulfillable_as_committed": true,
+      "reasons": []
+    }
+  [PASS] 原已承诺的轮椅单在换图后判定原西廊激活不能兑现，真实改激活东廊
+  [PASS] 旧激活 ACT-0001 被真实撤销（原因：activated segment lobby→west_a is not supported by the current basis version）
+  [PASS] 新激活绑定修订版依据版本
+  [PASS] 换图不夺回来客正在使用的轮椅（设备分配随单延续）
+  [PASS] 普通单依据公共图/乙信文字，甲信地图修订不影响其楼梯激活，保持有效
+  旧纸强激被控制台拦下：拒绝按16:20 旧纸西廊指引激活 T-0001：旧纸段 lobby→west_a 在当前依据 RB-issue1420-desk-desk-revised-f33c2cdfad64 中无方向支持
+  [PASS] 按旧纸西廊段强行激活被安全守卫真实拒绝（地图版本已变）
+
+  【恢复地图】重新切回 RB-issue1420-desk-desk-base-852dce271951（内容哈希相同，basis_id 不变）
+  服务台按恢复后的依据重新签出：ACT-0004 [['gate', 'lobby'], ['lobby', 'west_a'], ['west_a', 'west_b'], ['west_b', 'venue']]
+  [PASS] 地图恢复后服务台按原地图西廊路线重新激活（真实新激活，非纸面声明）
+
+  【只改现场临时封锁】CL-FID-1：西廊南半段临时封闭：南段坡道检修，围挡占满 west_b 半条走廊
+    {
+      "ticket_id": "T-0001",
+      "action": "reactivated",
+      "old_activation_id": "ACT-0004",
+      "activation_id": "ACT-0005",
+      "method": "whole",
+      "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+      "pairs": [
+        [
+          "gate",
+          "lobby"
+        ],
+        [
+          "lobby",
+          "east_a"
+        ],
+        [
+          "east_a",
+          "east_b"
+        ],
+        [
+          "east_b",
+          "venue"
+        ]
+      ],
+      "fulfillable_as_committed": false,
+      "repair": "new_activation"
+    }
+    {
+      "ticket_id": "T-0002",
+      "action": "kept",
+      "activation_id": "ACT-0002",
+      "basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+      "current_basis_id": "RB-issue1420-desk-desk-base-852dce271951",
+      "fulfillable_as_committed": true,
+      "reasons": []
+    }
+
+  ★ 题眼回答：旧纸西廊指引 + 西廊南半段封闭后，服务台仍能为行动不便来客激活的路线是——东廊两段平层（随信文字方向）：gate → lobby → east_a → east_b → venue
+  [PASS] 半条西廊封闭后，原承诺单显示西廊不能兑现并真实改激活东廊
+  [PASS] 恢复后那一段西廊激活因封闭通知被撤销（原因：activated segment west_a→west_b is closed by a duty notice; activated segment west_b→venue is closed by a duty notice）
+  [PASS] 同一封闭消息不影响普通单的楼梯近路（封闭范围仅西廊半段）
+  [PASS] 新进程重载注册表后，最终东廊激活与单据状态完整保留（名单不是打印件）
+  [PASS] 重载后的控制台仍可对普通单执行真实完结动作
+  实时名单已写出：/workspace/work/desk_demo/fidelity/roster.md（2 行，由注册表状态生成）
+
+==============================================================================
+场景二 · 闭口通知在来客出发后才到：分段启用（选定办法）+ 换班 + 等待与拦截
+==============================================================================
+  17:33 T-0001 何静（轮椅）已按旧纸同版依据承诺西廊整段 ACT-0001，WC-01 借出
+  17:40 何静带着 17:05 出的旧纸出发（模拟时间线）
+  17:50 闭口消息 CL-3001 才到：西廊南半段临时封闭：南段坡道检修，围挡占满 west_b 半条走廊
+  17:51 无权限封闭通知被控制台拦下并记审计：封闭通知 CL-FAKE 的提交者 STRANGER 无值班封闭权限
+  [PASS] 非值班封闭权限者提交的通知被真实拒绝（审计事件留痕）
+  17:52 试图按旧纸西廊段放行被拒：拒绝按何静携带的 17:05 旧纸激活 T-0001：旧纸段 west_a→west_b 已被值班封闭通知关闭；旧纸段 west_b→venue 已被值班封闭通知关闭
+  [PASS] 来客携带的旧纸不能决定放行；封闭段强激被守卫拦下
+  17:53 分段启用：撤销旧整段 ACT-0001，新建分段激活 ACT-0003，共 4 段；第 1 段 ACT-0003-S1 即时启用
+      段1 ACT-0003-S1 [active] 到达门（模拟入口） → 前厅（服务台）（坡道） token=PASS-000003-S1
+      段2 ACT-0003-S2 [pending] 前厅（服务台） → 东廊北段（走廊） token=PASS-000003-S2
+      段3 ACT-0003-S3 [pending] 东廊北段 → 东廊南段（走廊） token=PASS-000003-S3
+      段4 ACT-0003-S4 [pending] 东廊南段 → 会场（报告厅）（走廊） token=PASS-000003-S4
+  [PASS] 选定办法（分段启用）：围绕确认开放的东廊四段逐段真实启用
+  [PASS] 分段路线每一段都是无阶通道
+  17:55 同一闭口消息处理普通单 T-0002：决定 kept（其楼梯近路不经过西廊半段）
+  [PASS] 同一封闭消息下普通单的承诺路线仍可兑现
+  18:00 换班交接快照：
+    {
+      "from_shift": "S1-20261208-DAY",
+      "to_shift": "S2-20261208-EVE",
+      "tickets_carried": [
+        "T-0001"
+      ],
+      "activations_carried": [
+        "ACT-0003"
+      ],
+      "notices_carried": [
+        "CL-3001"
+      ],
+      "devices_assigned_carried": [
+        "WC-01"
+      ],
+      "current_basis_id": "RB-issue1420-desk-desk-base-852dce271951"
+    }
+  [PASS] 换班后新控制台从注册表读到晚班值班长
+  [PASS] 路线依据版本跨班依旧有效（内容寻址，不随班变）
+  [PASS] 换班前已启用的分段激活与第 1 段签到跨班依旧有效，未被作废或重印
+  [PASS] 值班封闭通知跨班继续有效（现场封锁不因换班解除）
+  [PASS] 当班设备占用记录跨班延续（WC-01 仍在何静手上）
+  18:03 T-0003 吴桂英（助行器）：RW-01 可用，整段东廊激活 ACT-0004
+  18:05 T-0004 许秀兰（轮椅）：WC-02 可用，激活 ACT-0005
+  18:08 T-0005 冯德海（轮椅+需护送）：两台轮椅均在单上（WC-01→何静、WC-02→许秀兰），控制台开有效等待单 W-001（队列 1，原因 resource_unavailable:wheelchair）
+  [PASS] 无当班设备时不开空头通行凭证，而是开一张持久化的等待转护送有效单
+  18:12 T-0006 钱多多（活动号 A-999 无依据）：intake 即记为 blocked：basis RB-issue1420-desk-desk-base-852dce271951 has no certificate for letter_a/A-999/standard；再次 serve 被拒=True
+  [PASS] 不符合条件的单被真实拦下：注册表留 blocked 记录，不激活、不出凭证
+  [PASS] 何静的四段分段通行全部签到完成（18:25 到会场）
+  [PASS] 行程完成后两台轮椅归还，重新进入当班可用池
+  18:26 等待单 W-001 兑现：新激活 ACT-0006 资源 ['WC-01', 'ESC-02']；等待 18.0 分钟（18:08 开单，跨 18:00 换班，队列权利未失效）
+  [PASS] 已合格到场者保有随后受理权利：等待单转为真实东廊激活
+  [PASS] 等待最久的冯德海跨班多等 18 分钟，换班后由晚班轮椅+护送员兑现
+  最终实时名单 6 行 → /workspace/work/desk_demo/late/roster.md
+  追加式事件日志 38 条，事件类型计数：{
+  "shift_started": 1,
+  "basis_ingested": 1,
+  "ticket_intake": 5,
+  "activation_created": 6,
+  "visitor_departed_with_paper": 1,
+  "closure_notice_ingested": 1,
+  "notice_rejected": 1,
+  "paper_activation_denied": 1,
+  "activation_revoked": 1,
+  "ticket_reassessed": 1,
+  "activation_completed": 4,
+  "segment_checked_in": 4,
+  "resource_updated": 1,
+  "shift_handover": 1,
+  "segment_activated": 3,
+  "wait_ticket_opened": 1,
+  "ticket_blocked_at_intake": 1,
+  "resources_released": 4
+}
+  [PASS] 换班/拒通知/拒旧纸/等待单等关键动作全部进入不可变事件日志
+
+==============================================================================
+场景三 · 另一种无阶办法：在场人走查后的整段安排（复核认证）
+==============================================================================
+  [PASS] 走查整段策略在缺少复核走查单时拒绝直接激活
+  [PASS] 服务台员没有现场复核权限，其走查认证被真实拒绝
+  17:46 复核认证后整段激活 ACT-0001（method=walkthrough，walkthrough=WT-001）路线 [['gate', 'lobby'], ['lobby', 'east_a'], ['east_a', 'east_b'], ['east_b', 'venue']]，设备 ['WC-01']
+  [PASS] 办法二落地：在场走查 + 值班长复核权限 → 东廊整段一次性认证启用
+
+==============================================================================
+场景四 · 控制台策略复核附带的 issue1420 单向走廊例（与工作树核验同一份材料）
+==============================================================================
+  map_a-base: RB-issue1420-map_a-base-35f60af6c287 无障碍路线 [['gate', 'lobby'], ['lobby', 'west_corridor'], ['west_corridor', 'venue']]
+  map_a-revised: RB-issue1420-map_a-revised-4501e91ba569 无障碍路线 [['gate', 'lobby'], ['lobby', 'east_corridor'], ['east_corridor', 'venue']]
+  [PASS] 原始材料 base 依据签出西廊绕行（工作树核验结论一致）
+  [PASS] 原始材料修订（西廊单向）依据签出东廊（directed_walk 例的同一断言）
+  [PASS] 控制台复核：v1 西廊激活对照 v2 依据失效（activated segment lobby→west_corridor is not supported by the current basis version）
+  [PASS] 控制台叠加西廊封闭后，在原始 issue1420 图上同样改激活东廊：[['gate', 'lobby'], ['lobby', 'east_corridor'], ['east_corridor', 'venue']]
+
+==============================================================================
+汇总
+==============================================================================
+  断言通过 39/39

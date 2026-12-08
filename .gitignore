@@ -4,6 +4,9 @@ __pycache__/
 work/
 demo_out/
 *.log
+# Pristine reference worktree attached to the original submission (see
+# docs/worktree_verification.md); its files are a separate git worktree.
+.worktrees/
 # Fixtures and station assets are generated; keep the dirs but ignore bulk output
 fixtures/*.json
 supply_station/assets/
